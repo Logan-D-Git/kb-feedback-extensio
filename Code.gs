@@ -9,7 +9,7 @@
  *     - Qui a accès : Tout le monde (ou « Toute personne dans adeo » selon les
  *       restrictions Google Workspace du domaine)
  *  4. Copier l'URL /exec obtenue et la coller dans la popup de l'extension.
- *
+ * lien de l'url ! https://script.google.com/a/macros/ext.leroymerlin.fr/s/AKfycbxQ8Y5ZEryxN8BwSMCCsS6GPT1Rl9wAYdj3NAhYi5PrtYJMmm_FcSeVBPSAfSqhkHrRwQ/exec
  * Le script ignore les lignes dont l'ID est déjà présent : renvoyer tout le
  * journal est sans risque de doublon.
  */
