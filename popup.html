@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Journal KB Feedback</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="head">
+      <div>
+        <h1>Journal KB Feedback</h1>
+        <p id="summary" class="summary">Chargement…</p>
+      </div>
+      <button id="openPanel" class="ghost" title="Afficher le panneau sur l'onglet ServiceNow actif">
+        Panneau sur l'onglet
+      </button>
+    </header>
+
+    <section class="sheets">
+      <div class="sheets-row">
+        <input
+          id="scriptUrl"
+          type="text"
+          spellcheck="false"
+          placeholder="https://script.google.com/macros/s/…/exec"
+        />
+        <button id="saveUrl" class="ghost">Enregistrer l'URL</button>
+        <button id="sendSheets" class="primary">Envoyer vers Google Sheets</button>
+      </div>
+      <p class="hint">
+        URL de la Web App Apps Script (voir <code>apps-script/Code.gs</code>). L'envoi transmet tout
+        le journal ; les lignes déjà présentes dans la Sheet sont ignorées.
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <button id="export" class="primary">Exporter en XLSX</button>
+      <button id="copy" class="ghost">Copier pour Google Sheets</button>
+      <button id="clear" class="danger">Vider le journal</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th class="col-date">Date</th>
+            <th class="col-incident">Incident</th>
+            <th class="col-desc">Description brève</th>
+            <th class="col-kb">Article KB</th>
+            <th class="col-issue">Ce qui ne va pas</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>
+        Aucune ligne pour l'instant. Ouvrez un incident dans ServiceNow, affichez l'onglet
+        « Enregistrements connexes → KB articles », puis utilisez le panneau KB Feedback.
+      </p>
+    </div>
+
+    <script src="sheets.js"></script>
+    <script src="../vendor/xlsx.full.min.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
